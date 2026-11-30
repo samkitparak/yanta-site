@@ -216,11 +216,15 @@
 
   const nodes = [];
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  // folded bars are only a faint shadow on the floor until they lift
+  const GHOST = .16;
   function build(n, parentEl, parent, li, depth) {
     const g = el('g');
     parentEl.appendChild(g);
     const [x1, y1, x2, y2] = n.line;
-    g.appendChild(el('line', { class: n.loose ? 'bar loose' : 'bar', x1, y1, x2, y2 }));
+    n.ln = el('line', { class: n.loose ? 'bar loose' : 'bar', x1, y1, x2, y2 });
+    if (!reduce) n.ln.style.opacity = GHOST;
+    g.appendChild(n.ln);
     const pins = [[x1, y1], [x2, y2]];
     if (!pins.some(([x, y]) => x === n.p[0] && y === n.p[1])) pins.push(n.p);
     for (const [cx, cy] of pins) g.appendChild(el('circle', { class: 'pin', cx, cy, r: 3.6 }));
@@ -236,6 +240,7 @@
     if (a !== n.cur) { n.cur = a; n.g.setAttribute('transform', a ? `rotate(${a} ${n.p[0]} ${n.p[1]})` : ''); }
   };
   const worldRot = n => { let r = 0; for (let p = n.parent; p; p = p.parent) r += p.cur; return r; };
+  const fade = (n, o) => { o = +o.toFixed(3); if (o !== n.op) { n.op = o; n.ln.style.opacity = o; } };
   const D = 180 / Math.PI;
 
   if (reduce) { set(loose, -90); return; }   // just let it hang
@@ -270,6 +275,8 @@
 
   function stepLoose(t, dt) {
     const pr = worldRot(loose);
+    fade(loose, P.state === 'folded' ? GHOST
+      : P.state === 'folding' ? 1 - (1 - GHOST) * inOut(clamp((t - mode.t0 - loose.fstart) / FDUR)) : 1);
     if (P.state === 'folded') {
       set(loose, loose.from);
       if (mode && mode.type === 'assemble' && t - mode.t0 >= loose.start) {
@@ -317,6 +324,9 @@
         else { if (q > 0) a += n.tw.amp * Math.sin(2 * Math.PI * .9 * q) * Math.exp(-3.2 * q) * Math.min(1, q * 5); active = true; }
       }
       set(n, a);
+      fade(n, !mode ? 1
+        : mode.type === 'assemble' ? GHOST + (1 - GHOST) * clamp((t - mode.t0 - n.start) / .5)
+        : 1 - (1 - GHOST) * inOut(clamp((t - mode.t0 - n.fstart) / FDUR)));
     }
     if (stepLoose(t, dt)) active = true;
     if (active) requestAnimationFrame(frame); else running = false;
