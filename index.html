@@ -129,6 +129,9 @@
     transition: color .2s;
   }
   .contact a:hover { color: var(--copper); }
+  .contact .legal { display: flex; gap: 18px; margin-top: 14px; font-size: 13px; }
+  .contact .legal a { color: var(--dim); text-decoration: none; }
+  .contact .legal a:hover { color: var(--fg); }
   a:focus-visible { outline: 1.5px solid var(--copper); outline-offset: 4px; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -163,7 +166,7 @@
 
   <footer class="bottom rv" style="--d:3.1s">
     <p class="about">Intelligent automation and robotics for the small and mid-sized factories that still do the work by hand. It begins with <em>a single wire.</em> It does not end there.</p>
-    <p class="contact"><span>Write to us</span><a href="mailto:hello@yanta.eu">hello@yanta.eu</a></p>
+    <p class="contact"><span>Write to us</span><a href="mailto:hello@yanta.eu">hello@yanta.eu</a><span class="legal"><a href="impressum/">Impressum</a><a href="privacy/">Privacy</a></span></p>
   </footer>
 </main>
 
