@@ -138,7 +138,7 @@
   @media (prefers-reduced-motion: no-preference) {
     .rv { animation: in 1.1s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) both; }
     @keyframes in { from { opacity: 0; transform: translateY(8px); } }
-    .head .rv { animation-duration: 1.6s; }
+    .head .rv { animation-duration: 1.3s; }
     /* any tap, scroll or key jumps to the end of the story */
     .skip .rv { animation-delay: 0s !important; animation-duration: .5s !important; }
   }
@@ -160,7 +160,7 @@
     <span class="where">Karlsruhe — Ahmedabad</span>
   </header>
 
-  <p class="head"><span class="b1 rv" style="--d:.3s">A thousand years ago, King Bhoja wrote down how to build yantas, machines that move on their own.</span> <span class="b2 rv" style="--d:2s">Somewhere along the way, factories became places of manual labour.</span> <span class="b3 rv" style="--d:3.6s">Yanta is the return of the machine-builders.</span></p>
+  <p class="head"><span class="b1 rv" style="--d:.2s">A thousand years ago, King Bhoja wrote down how to build yantas, machines that move on their own.</span> <span class="b2 rv" style="--d:1.2s">Somewhere along the way, factories became places of manual labour.</span> <span class="b3 rv" style="--d:2.3s">Yanta is the return of the machine-builders.</span></p>
 
   <h1>
     <span class="sr">Yanta</span>
@@ -168,7 +168,7 @@
     <svg id="mark" viewBox="-9 21 968 266" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><g class="rig"></g></svg>
   </h1>
 
-  <footer class="bottom rv" style="--d:5.2s">
+  <footer class="bottom rv" style="--d:3.3s">
     <p class="about">Intelligent automation and robotics for the small and mid-sized factories that still do the work by hand. It begins with <em>a single wire.</em> It does not end there.</p>
     <p class="contact"><span>Write to us</span><a href="mailto:hello@yanta.eu">hello@yanta.eu</a><span class="legal"><a href="impressum/">Impressum</a><a href="privacy/">Privacy</a></span></p>
   </footer>
@@ -254,8 +254,8 @@
 
   // the loose bar: a pendulum hanging from its pin. th = angle away from straight down.
   const P = { state: 'folded', th: 0, om: 0, lift: null, foldFrom: 0 };
-  // the bars wait on the floor until the story reaches its last line
-  const STORY = 3.5;
+  // the machine builds itself while the story is told
+  const STORY = .1;
   let mode = { type: 'assemble', t0: now() + STORY };
   let running = false, last = now();
 
