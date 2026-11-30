@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yanta — coming soon</title>
+<meta name="description" content="Yanta is building affordable industrial automation and robotics for small and mid-sized factories. Karlsruhe and Ahmedabad. Coming soon.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100f0d">
+<meta property="og:title" content="Yanta">
+<meta property="og:description" content="A thousand years ago, an Indian king wrote down how to build machines that move on their own. We are bringing the machine-builders back.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yanta.eu/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink: #100f0d;
+    --paper: #e8e2d5;
+    --dim: #9a9386;
+    --faint: #5f5a51;
+    --rule: rgba(232, 226, 213, .15);
+    --copper: #c97a41;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+    --gut: clamp(8px, 1.6vw, 20px);
+    --zone: 18px;
+    --pad: clamp(20px, 4.5vw, 64px);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--ink); color: var(--paper); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--serif); min-height: 100svh; padding: var(--gut); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--copper); color: var(--ink); }
+  a { color: inherit; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- the drawing sheet ---------- */
+  .sheet {
+    position: relative;
+    border: 1px solid var(--rule);
+    padding: var(--zone);
+    min-height: calc(100svh - 2 * var(--gut));
+    display: flex;
+  }
+  .zones { position: absolute; display: flex; font: 9.5px/1 var(--mono); color: var(--faint); letter-spacing: .05em; user-select: none; }
+  .zones span { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; }
+  .zones.h { left: var(--zone); right: var(--zone); height: var(--zone); }
+  .zones.v { top: var(--zone); bottom: var(--zone); width: var(--zone); flex-direction: column; }
+  .zones.t { top: 0; } .zones.b { bottom: 0; } .zones.l { left: 0; } .zones.r { right: 0; }
+  .zones.h span + span::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+  .zones.v span + span::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--rule); }
+
+  .inner {
+    position: relative;
+    flex: 1;
+    border: 1px solid var(--rule);
+    padding: var(--pad);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(36px, 6.5vh, 72px);
+    background-image: radial-gradient(circle at 1px 1px, rgba(232, 226, 213, .06) 1px, transparent 1.3px);
+    background-size: 28px 28px;
+  }
+
+  .label { font: 500 10.5px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+
+  .meta { display: flex; justify-content: space-between; gap: 16px; }
+
+  /* ---------- hero ---------- */
+  .hero { display: flex; flex-direction: column; gap: clamp(18px, 3vh, 28px); margin-top: clamp(0px, 4vh, 40px); }
+  .note { color: var(--copper); display: flex; align-items: center; gap: 14px; }
+  .note::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+
+  h1 { font-weight: inherit; }
+  #mark { display: block; width: 100%; max-width: 940px; height: auto; overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #mark .bar { stroke: var(--paper); stroke-width: 14; stroke-linecap: round; fill: none; }
+  #mark .pin { fill: var(--ink); }
+  #mark .guide { stroke-width: 1; stroke-dasharray: 2 5; }
+  .nojs-mark { display: none; font-size: clamp(3.5rem, 14vw, 10rem); letter-spacing: .12em; line-height: 1; }
+
+  .fig { font: 11.5px/1.6 var(--mono); color: var(--dim); letter-spacing: .02em; }
+  .fig i { font-family: var(--serif); font-size: 1.15em; color: var(--paper); }
+  .fig .dev { font-family: system-ui, sans-serif; font-size: 1.1em; color: var(--paper); }
+
+  /* ---------- story ---------- */
+  .story, .foot {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 3vw, 40px);
+  }
+  .lede {
+    grid-column: 1 / 10;
+    font-size: clamp(1.55rem, 1rem + 2.1vw, 2.6rem);
+    line-height: 1.17;
+    letter-spacing: -.012em;
+    max-width: 30ch;
+  }
+  .lede + .lede { margin-top: .5em; font-style: italic; }
+  .lede sup { font: 500 .36em/0 var(--mono); color: var(--copper); vertical-align: 1.5em; margin-left: .15em; text-decoration: none; }
+  .body {
+    grid-column: 6 / 12;
+    margin-top: clamp(28px, 5vh, 48px);
+    font-size: clamp(1.02rem, .95rem + .3vw, 1.18rem);
+    line-height: 1.6;
+    color: var(--dim);
+    max-width: 34em;
+  }
+  .body em { color: var(--paper); }
+
+  /* ---------- the wire ---------- */
+  .wire { position: relative; height: 22px; margin: 4px 0; }
+  .wire > * { position: absolute; top: 50%; }
+  .term { width: 13px; height: 22px; margin-top: -11px; border: 1px solid var(--faint); border-radius: 1px;
+          background: radial-gradient(circle, transparent 2.4px, var(--faint) 2.5px 3.2px, transparent 3.3px); }
+  .term.l { left: 0; } .term.r { right: 0; }
+  .strand { width: 30px; height: 5px; margin-top: -2.5px;
+            background: repeating-linear-gradient(to bottom, var(--copper) 0 1px, transparent 1px 2px); }
+  .strand.l { left: 13px; } .strand.r { right: 13px; }
+  .ins { left: 13px; right: 13px; height: 5px; margin-top: -2.5px; background: #3a3731; border-radius: 1px; }
+  .tag { left: 62%; transform: translate(-50%, -50%); padding: 3px 7px; background: var(--paper); color: var(--ink);
+         font: 600 8.5px/1 var(--mono); letter-spacing: .14em; border-radius: 1px; }
+
+  /* ---------- foot ---------- */
+  .foot { row-gap: 48px; align-items: end; }
+  .stand { grid-column: 1 / 7; }
+  .stand blockquote { font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); font-style: italic; line-height: 1.35; max-width: 24em; }
+  .stand figcaption { margin-top: 10px; }
+  .two { margin-top: 26px; font-size: 1.05rem; }
+  .coords { margin-top: 12px; display: grid; grid-template-columns: auto auto 1fr; gap: 6px 22px;
+            font: 11.5px/1.5 var(--mono); color: var(--dim); }
+  .coords span:nth-child(3n) { color: var(--paper); letter-spacing: .12em; text-transform: uppercase; font-size: 10.5px; }
+  .fn { margin-top: 30px; font-size: .9rem; line-height: 1.5; color: #7d776b; max-width: 32em; }
+  .fn b { font: 500 .8em var(--mono); color: var(--copper); margin-right: .5em; }
+
+  .contact { grid-column: 8 / 13; }
+  .invite { font-size: clamp(1.02rem, .95rem + .3vw, 1.15rem); line-height: 1.5; margin-bottom: 22px; max-width: 26em; }
+  .invite a { text-decoration-color: var(--copper); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .invite a:hover { color: var(--copper); }
+
+  .tb { width: 100%; border-collapse: collapse; font: 12.5px/1.4 var(--mono); }
+  .tb th, .tb td { border: 1px solid var(--rule); padding: 9px 11px; text-align: left; vertical-align: top; }
+  .tb th { font-weight: 500; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); width: 1%; white-space: nowrap; padding-top: 11px; }
+  .tb td { color: var(--paper); }
+  .tb .mail { color: var(--copper); text-decoration: none; word-break: break-all; }
+  .tb .mail:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .copy { margin-left: 8px; font: inherit; font-size: 10px; letter-spacing: .1em; color: var(--dim); background: none;
+          border: 1px solid var(--rule); padding: 1px 6px; cursor: pointer; text-transform: uppercase; }
+  .copy:hover { color: var(--paper); border-color: var(--faint); }
+  a:focus-visible, button:focus-visible, #mark:focus-visible { outline: 1px solid var(--copper); outline-offset: 4px; }
+
+  /* ---------- motion ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .rv { animation: rise 1s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+    .ins { animation: strip 1.2s cubic-bezier(.7, 0, .25, 1) 3.6s both; }
+    @keyframes strip { from { left: 13px; right: 13px; } to { left: 43px; right: 43px; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .ins { left: 43px; right: 43px; } }
+
+  /* ---------- small screens ---------- */
+  @media (max-width: 820px) {
+    .lede, .body, .stand, .contact { grid-column: 1 / -1; }
+    .zones.h span:nth-child(n+5), .zones.v span:nth-child(n+4) { display: none; }
+  }
+  @media (max-width: 520px) {
+    :root { --zone: 12px; --pad: 20px; }
+    .zones { font-size: 8px; }
+    #mark .bar { stroke-width: 18; }
+    .meta .loc { display: none; }
+    .tag { left: 55%; }
+  }
+</style>
+<noscript><style>#mark { display: none; } .nojs-mark { display: block; }</style></noscript>
+</head>
+<body>
+<div class="sheet">
+  <div class="zones h t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones h b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones v l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="zones v r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+
+  <main class="inner">
+    <header class="meta label rv" style="--d:.1s">
+      <span>Yanta</span>
+      <span class="loc">Karlsruhe &nbsp;·&nbsp; Ahmedabad</span>
+    </header>
+
+    <section class="hero">
+      <p class="note label rv" style="--d:.3s">In assembly — coming soon</p>
+      <h1>
+        <span class="sr">Yanta</span>
+        <span class="nojs-mark" aria-hidden="true">YANTA</span>
+        <svg id="mark" viewBox="-16 10 982 236" aria-hidden="true" tabindex="-1">
+          <defs>
+            <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="1020" y2="0">
+              <stop offset="0" stop-color="#e8e2d5" stop-opacity="0"/>
+              <stop offset=".1" stop-color="#e8e2d5" stop-opacity=".28"/>
+              <stop offset=".9" stop-color="#e8e2d5" stop-opacity=".28"/>
+              <stop offset="1" stop-color="#e8e2d5" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line class="guide" x1="-60" y1="30" x2="1020" y2="30" stroke="url(#g)"/>
+          <line class="guide" x1="-60" y1="230" x2="1020" y2="230" stroke="url(#g)"/>
+          <g class="rig"></g>
+        </svg>
+      </h1>
+      <p class="fig rv" style="--d:.6s">Fig. 1 — <i>yanta</i> <span class="dev" lang="pi-Deva">यन्त</span>, Pali; from Sanskrit <i>yantra</i>: machine.</p>
+    </section>
+
+    <section class="story">
+      <p class="lede rv" style="--d:1.4s">A thousand years ago, an Indian king wrote down how to build machines that move on their own.<sup><a href="#fn1" aria-label="Footnote 1">1</a></sup></p>
+      <p class="lede rv" style="--d:2.4s">We are bringing the machine-builders back.</p>
+      <p class="body rv" style="--d:3.1s">Affordable automation and robotics for the small and mid-sized factories that still do the work by hand, starting in India. It begins with <em>a single wire.</em> It does not end there.</p>
+    </section>
+
+    <div class="wire rv" style="--d:3.3s" aria-hidden="true">
+      <i class="term l"></i><i class="strand l"></i><i class="strand r"></i><i class="term r"></i>
+      <i class="ins"></i><i class="tag">W01</i>
+    </div>
+
+    <footer class="foot">
+      <figure class="stand rv" style="--d:3.6s">
+        <blockquote>“Give me a place to stand, and I will move the world.”</blockquote>
+        <figcaption class="label">— Archimedes</figcaption>
+        <p class="two">We have two.</p>
+        <div class="coords">
+          <span>49.0069° N</span><span>8.4037° E</span><span>Karlsruhe</span>
+          <span>23.0225° N</span><span>72.5714° E</span><span>Ahmedabad</span>
+        </div>
+        <p class="fn" id="fn1"><b>1</b>King Bhoja, <i>Samarangana Sutradhara</i>, 11th century. An engineering treatise describing yantras: mechanical automata that moved on their own.</p>
+      </figure>
+
+      <div class="contact rv" style="--d:3.9s">
+        <p class="invite">The machine isn’t finished. If you run a factory, build machines, or want to — <a href="mailto:paraksamkit@gmail.com">write to us</a>.</p>
+        <table class="tb">
+          <tr><th scope="row">Project</th><td colspan="3">Yanta</td></tr>
+          <tr><th scope="row">Status</th><td colspan="3">In assembly</td></tr>
+          <tr><th scope="row">Drawn</th><td colspan="3">Two mechanical engineering students, KIT</td></tr>
+          <tr><th scope="row">Contact</th><td colspan="3"><a class="mail" href="mailto:paraksamkit@gmail.com">paraksamkit@gmail.com</a><button class="copy" type="button" hidden>Copy</button></td></tr>
+          <tr><th scope="row">Rev.</th><td>0</td><th scope="row">Sheet</th><td>1 / 1</td></tr>
+        </table>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  /* The wordmark is a linkage. Every letter in YANTA is straight strokes, so each
+     stroke is a riveted bar hinged to the one before it. Bars start folded flat
+     on the baseline and lift themselves into place. */
+  const svg = document.getElementById('mark');
+  const rig = svg.querySelector('.rig');
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const ang = (p, q) => Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
+  const norm = a => ((a % 360) + 540) % 360 - 180;
+  // p: hinge, q: far end, fold: direction (deg or point) the bar points when folded,
+  // at: delay within its letter, span: drawn line if the hinge isn't an endpoint
+  const bar = (p, q, fold, at, kids = [], span) => ({
+    p, line: span || [p[0], p[1], q[0], q[1]],
+    from: norm((Array.isArray(fold) ? ang(p, fold) : fold) - ang(p, q)), at, kids
+  });
+
+  const letters = [
+    bar([75, 230], [75, 130], 0, 0, [                       // Y
+      bar([75, 130], [0, 30], -90, .42),
+      bar([75, 130], [150, 30], -90, .42)
+    ]),
+    bar([195, 230], [275, 30], 0, 0, [                      // A
+      bar([275, 30], [355, 230], [195, 230], .42),
+      bar([221, 165], [329, 165], [275, 30], .8)
+    ]),
+    bar([400, 230], [400, 30], 180, 0, [                    // N
+      bar([400, 30], [540, 230], 90, .42, [
+        bar([540, 230], [540, 30], [400, 30], .8)
+      ])
+    ]),
+    bar([665, 230], [665, 30], 180, 0, [                    // T
+      bar([665, 30], [745, 30], 90, .5, [], [585, 30, 745, 30])
+    ]),
+    bar([950, 230], [870, 30], 180, 0, [                    // A
+      bar([870, 30], [790, 230], [950, 230], .42),
+      bar([924, 165], [816, 165], [870, 30], .8)
+    ])
+  ];
+
+  const nodes = [];
+  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  function build(n, parent, li, depth) {
+    const g = el('g');
+    parent.appendChild(g);
+    const [x1, y1, x2, y2] = n.line;
+    g.appendChild(el('line', { class: 'bar', x1, y1, x2, y2 }));
+    const pins = [[x1, y1], [x2, y2]];
+    if (!pins.some(([x, y]) => x === n.p[0] && y === n.p[1])) pins.push(n.p);
+    for (const [cx, cy] of pins) g.appendChild(el('circle', { class: 'pin', cx, cy, r: 3.4 }));
+    Object.assign(n, { g, depth, start: .5 + li * .3 + n.at, fstart: (4 - li) * .09 + (.8 - n.at) * .45, cur: null });
+    nodes.push(n);
+    n.kids.forEach(k => build(k, g, li, depth + 1));
+  }
+  letters.forEach((n, i) => build(n, rig, i, 0));
+
+  if (reduce) return;
+
+  const DUR = 1.1, FDUR = .75;
+  // underdamped spring with zero starting velocity: lifts, overshoots ~5%, settles
+  const spring = p => 1 - Math.exp(-6 * p) * (Math.cos(2 * Math.PI * p) + 6 / (2 * Math.PI) * Math.sin(2 * Math.PI * p));
+  const inOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const clamp = p => Math.max(0, Math.min(1, p));
+  const now = () => performance.now() / 1000;
+  const endA = Math.max(...nodes.map(n => n.start)) + DUR;
+  const endF = Math.max(...nodes.map(n => n.fstart)) + FDUR;
+
+  let mode = { type: 'assemble', t0: now() };
+  let running = false;
+
+  function base(n, t) {
+    if (!mode) return 0;
+    if (mode.type === 'assemble') {
+      const p = (t - mode.t0 - n.start) / DUR;
+      return p <= 0 ? n.from : p >= 1 ? 0 : n.from * (1 - spring(p));
+    }
+    return n.from * inOut(clamp((t - mode.t0 - n.fstart) / FDUR));
+  }
+
+  function frame() {
+    const t = now();
+    if (mode && mode.type === 'assemble' && t - mode.t0 > endA) mode = null;
+    if (mode && mode.type === 'fold' && t - mode.t0 > endF) mode = { type: 'assemble', t0: t - .35 };
+    let active = !!mode;
+    for (const n of nodes) {
+      let a = base(n, t);
+      if (n.tw) {
+        const q = (t - n.tw.t0) / 1.9;
+        if (q >= 1) n.tw = null;
+        else if (q > 0) { a += n.tw.amp * Math.sin(2 * Math.PI * .9 * q) * Math.exp(-3.2 * q) * Math.min(1, q * 5); active = true; }
+        else active = true;
+      }
+      a = Math.abs(a) < .01 ? 0 : +a.toFixed(2);
+      if (a !== n.cur) { n.cur = a; n.g.setAttribute('transform', a ? `rotate(${a} ${n.p[0]} ${n.p[1]})` : ''); }
+    }
+    if (active) requestAnimationFrame(frame); else running = false;
+  }
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  kick();
+
+  // Once assembled, a joint occasionally tests itself.
+  (function idle() {
+    setTimeout(() => {
+      if (!mode && !document.hidden) {
+        const n = nodes[Math.floor(Math.random() * nodes.length)];
+        const sign = Math.random() < .5 ? -1 : 1;
+        n.tw = { t0: now(), amp: sign * (n.depth ? 9 + Math.random() * 9 : 3 + Math.random() * 2) };
+        if (n.kids.length && Math.random() < .5) {
+          const k = n.kids[Math.floor(Math.random() * n.kids.length)];
+          k.tw = { t0: now() + .22, amp: -sign * (8 + Math.random() * 8) };
+        }
+        kick();
+      }
+      idle();
+    }, 3200 + Math.random() * 5200);
+  })();
+
+  // Touch it and it folds up and rebuilds itself.
+  svg.addEventListener('click', () => {
+    if (mode) return;
+    nodes.forEach(n => n.tw = null);
+    mode = { type: 'fold', t0: now() };
+    kick();
+  });
+})();
+
+(() => {
+  const btn = document.querySelector('.copy');
+  const mail = document.querySelector('.tb .mail');
+  if (!navigator.clipboard || !btn) return;
+  btn.hidden = false;
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(mail.textContent.trim()); btn.textContent = 'Copied'; }
+    catch { btn.textContent = 'Press ⌘C'; }
+    setTimeout(() => btn.textContent = 'Copy', 1800);
+  });
+})();
+
+console.log('%cयन्त', 'font-size:28px;color:#c97a41', '\nReading the source? Good sign. Write to us: paraksamkit@gmail.com');
+</script>
+</body>
+</html>
